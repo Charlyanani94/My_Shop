@@ -1,0 +1,269 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+.login-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+}
+
+.login-card {
+    border-radius: 1rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    border: none;
+}
+
+/* Image de connexion */
+.login-image {
+    border-radius: 1rem 0 0 1rem;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+}
+
+/* Logo et icône */
+.logo-icon {
+    color: #ff6219;
+    font-size: 2rem;
+}
+
+.logo-text {
+    color: #333;
+    font-weight: 700;
+    font-size: 2rem;
+}
+
+/* Sous-titre */
+.subtitle {
+    letter-spacing: 1px;
+    color: #666;
+    font-weight: 400;
+    margin-bottom: 2rem;
+}
+
+/* Styles des inputs */
+.form-outline {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+.custom-input {
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 1rem 1rem 1rem 1rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background-color: #fff;
+    color: #333;
+}
+
+.custom-input:focus {
+    border-color: #667eea;
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    background-color: #fff;
+}
+
+.custom-input::placeholder {
+    color: #999;
+    opacity: 1;
+}
+
+/* Labels des inputs */
+.custom-label {
+    position: absolute;
+    top: -0.5rem;
+    left: 1rem;
+    background-color: #fff;
+    padding: 0 0.5rem;
+    color: #666;
+    font-size: 0.875rem;
+    font-weight: 400;
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+.custom-input:focus + .custom-label,
+.custom-input:not(:placeholder-shown) + .custom-label {
+    color: #667eea;
+    font-weight: 500;
+}
+
+/* Bouton de connexion */
+.login-btn {
+    background-color: #333;
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    padding: 1rem 2rem;
+    width: 100%;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.login-btn:hover {
+    background-color: #444;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    color: #fff;
+}
+
+.login-btn:active {
+    transform: translateY(0);
+}
+
+/* Lien "Mot de passe oublié" */
+.forgot-link {
+    color: #888;
+    text-decoration: none;
+    font-size: 0.875rem;
+    transition: color 0.3s ease;
+}
+
+.forgot-link:hover {
+    color: #667eea;
+    text-decoration: none;
+}
+
+/* Texte d'inscription */
+.register-text {
+    color: #393f81;
+    font-size: 0.9rem;
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.register-link {
+    color: #393f81;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.register-link:hover {
+    color: #667eea;
+    text-decoration: underline;
+}
+
+/* Liens du footer */
+.footer-links {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.footer-link {
+    color: #888;
+    text-decoration: none;
+    font-size: 0.875rem;
+    transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+    color: #667eea;
+    text-decoration: none;
+}
+
+.footer-link:not(:last-child)::after {
+    content: "";
+    margin-left: 1rem;
+}
+
+/* Media queries pour responsive */
+@media (max-width: 768px) {
+    .login-card {
+        margin: 1rem;
+    }
+    
+    .card-body {
+        padding: 2rem !important;
+    }
+    
+    .logo-text {
+        font-size: 1.75rem;
+    }
+    
+    .logo-icon {
+        font-size: 1.75rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .card-body {
+        padding: 1.5rem !important;
+    }
+    
+    .logo-text {
+        font-size: 1.5rem;
+    }
+    
+    .subtitle {
+        font-size: 1rem;
+    }
+    
+    .footer-links {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .footer-link:not(:last-child)::after {
+        display: none;
+    }
+}
+
+/* Animation d'apparition */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.login-card {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+/* Styles pour les états hover et focus améliorés */
+.custom-input:hover {
+    border-color: #bbb;
+}
+
+/* Amélioration de l'accessibilité */
+.custom-input:focus-visible {
+    outline: 2px solid #667eea;
+    outline-offset: 2px;
+}
+
+.login-btn:focus-visible {
+    outline: 2px solid #667eea;
+    outline-offset: 2px;
+}
+
+/* Styles pour les liens avec focus */
+a:focus-visible {
+    outline: 2px solid #667eea;
+    outline-offset: 2px;
+    border-radius: 3px;
+}
+
+
+.register-link{
+
+        text-decoration: none;
+}
